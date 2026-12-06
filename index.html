@@ -1063,7 +1063,36 @@
             if (!/^[\+]?[\d\s\-]{7,15}$/.test(phone.value.trim())) { phone.classList.add('field-error'); document.getElementById('phone-error').classList.add('show'); valid = false; }
             if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.classList.add('field-error'); document.getElementById('email-error').classList.add('show'); valid = false; }
             if (!valid) return;
-            // --- BACKEND INTEGRATION POINT --- see HTML comment above the form for Formspree / EmailJS / custom API options
+
+            const message = document.getElementById('form-message');
+            const nameVal = name.value.trim();
+            const phoneVal = phone.value.trim();
+            const emailVal = email.value.trim() || 'Not provided';
+            const msgVal = (message && message.value.trim()) ? message.value.trim() : 'Appointment inquiry';
+
+            // 1. Send inquiry to Gmail via FormSubmit
+            fetch('https://formsubmit.co/ajax/gayathrireddykolagatla@gmail.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: 'New Appointment Inquiry from ' + nameVal,
+                    name: nameVal,
+                    phone: phoneVal,
+                    email: emailVal,
+                    message: msgVal
+                })
+            }).catch(() => {});
+
+            // 2. Open WhatsApp message to +91-6309029080 with the given details
+            const waText = encodeURIComponent(
+                'Hello Dr. Gayathri,\nNew Appointment Inquiry:\n' +
+                'Name: ' + nameVal + '\n' +
+                'Phone: ' + phoneVal + '\n' +
+                'Email: ' + emailVal + '\n' +
+                'Message: ' + msgVal
+            );
+            window.open('https://wa.me/916309029080?text=' + waText, '_blank', 'noopener,noreferrer');
+
             document.getElementById('appointment-form').style.display = 'none';
             document.getElementById('form-success').classList.add('show');
         };
