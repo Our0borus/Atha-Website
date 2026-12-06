@@ -1013,7 +1013,7 @@
         }
         window.testiNext = function() { testiGo((testiIdx + 1) % testiTotal); testiReset(); };
         window.testiPrev = function() { testiGo((testiIdx - 1 + testiTotal) % testiTotal); testiReset(); };
-        function testiStart() { testiAutoplay = setInterval(() => testiGo((testiIdx + 1) % testiTotal), 10000); }
+        function testiStart() { testiAutoplay = setInterval(() => testiGo((testiIdx + 1) % testiTotal), 20000); }
         function testiReset() { clearInterval(testiAutoplay); testiStart(); }
         testiStart();
 
